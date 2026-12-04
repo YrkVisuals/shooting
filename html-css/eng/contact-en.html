@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style-en.css">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <title>Contact | YRK Visuals</title>
+</head>
+<body>
+
+<!--header-->
+
+<header>
+    <div id="box_header_gauche">
+        <a href="index-en.html">
+                YRK<span>VISUALS</span>
+        </a>
+    </div>
+    <div id="box_header_droite">
+        <div id="box_header_galerie">
+            <a href="galerie-en.html">Gallery</a>
+        </div>
+        <div id="box_header_tarifs">
+            <a href="tarifs-en.html">Pricing</a>
+        </div>
+        <div id="box_header_contact">
+            <a href="contact-en.html">Contact</a>
+        </div>
+        <div id="box_header_langue" tabindex="0" aria-label="Choose a language">
+            <span>Language</span>
+            <div class="menu-langues"><a href="contact-en.html" lang="en" aria-current="page">English</a><a href="../fr/contact.html" lang="fr">Fran&#231;ais</a></div>
+        </div>
+    </div>
+</header>
+
+<!--main-->
+<!--premier bloc-->
+
+<main>
+    <div id="premierbloc">
+        <p id="eyebrow">CONTACT</p>
+        <h1 id="titre">Let&#39;s talk about<br><span>your project.</span></h1>
+        <p id="description">A car, an idea, a location. Let&#39;s create content that feels like you.</p>
+    </div>
+
+<!--deuxieme bloc-->
+
+    <div id="deuxiemebloc">
+        <div id="contact">
+            <h1>Get in touch</h1>
+            <p>To book a shoot, request a quote, or simply discuss your project, fill out the form or contact me directly on Instagram.</p>
+            <h3>INSTAGRAM</h3>
+            <a href="https://www.instagram.com/yrk.visuals/" target="_blank">
+                &#64;YRK.VISUALS
+            </a>
+        </div>
+        <div id="form">
+            <form id="contact-form" action="https://formsubmit.co/ajax/yrkvisuals.pro@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Shoot booking request"><input type="hidden" name="_captcha" value="true">
+                <p>Contact me by:</p><div class="checkbox-row"><label><input type="radio" name="Contact method" value="mail" required> Email</label><label><input type="radio" name="Contact method" value="telephone"> Phone</label></div>
+                <input type="text" id="nom" name="Name" required placeholder="Name"><input type="email" id="mail" name="E-mail" placeholder="Email">
+                <div class="telephone-field"><input type="tel" id="telephone" name="Phone" placeholder="Phone"></div>
+                <input type="text" id="voiture" name="Car" required placeholder="Car">
+                <select id="formule" name="Package" required><option value="" selected disabled>Choose a package</option><option value="starter">Starter</option><option value="premium">Premium</option><option value="signature">Signature</option></select>
+                <textarea id="textarea" name="Message" rows="4" placeholder="Tell me about your project"></textarea>
+                <div class="contact-actions"><button class="contact-action contact-submit" type="submit">Send and open email draft</button></div>
+            </form>
+        </div>
+    </div>
+</main>
+<!--footer-->
+
+<footer>
+    <div id="box_footer_gauche">
+        <h4 id="text_footer_reseaux">SOCIALS</h4>
+        <a id="bouton_footer_insta" href="https://www.instagram.com/yrk.visuals/" target="_blank"></a>
+        <a id="bouton_footer_tiktok" href="https://www.tiktok.com/@yrk.visuals" target="_blank"></a>
+    </div>
+
+    <div id="box_footer_millieu">
+        <h2 id="text_footer_millieu">&copy; 2026 YRK Visuals</h2>
+    </div>
+
+    <div id="box_footer_droite">
+        <h3 id="text_footer_droite">AUTOMOTIVE PHOTO &amp; VIDEO</h3>
+    </div>
+</footer>
+<script>
+    const contactForm = document.getElementById("contact-form");
+    const phoneInput = document.getElementById("telephone");
+    const phoneChoice = contactForm.querySelector('input[name="Contact method"][value="telephone"]');
+    const submitButton = contactForm.querySelector(".contact-submit");
+    function updatePhoneRequirement() {
+        phoneInput.required = phoneChoice.checked;
+        submitButton.textContent = phoneChoice.checked
+            ? "Open messaging app"
+            : "Send and open email draft";
+    }
+    contactForm.querySelectorAll('input[name="Contact method"]').forEach((radio) => {
+        radio.addEventListener("change", updatePhoneRequirement);
+    });
+    updatePhoneRequirement();
+
+    document.getElementById("contact-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+
+        const data = new FormData(form);
+        const fields = Object.fromEntries(data.entries());
+        const contactMethod = form.querySelector('input[name="Contact method"]:checked')?.value;
+
+        if (contactMethod === "telephone") {
+            const message = Object.entries(fields)
+                .filter(([key, value]) => !key.startsWith("_") && String(value).trim())
+                .map(([key, value]) => `${key}: ${value}`)
+                .join("\n");
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: `${fields._subject} - ${fields.Name}`, text: message });
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        window.location.href = `sms:?body=${encodeURIComponent(message)}`;
+                    }
+                }
+            } else {
+                window.location.href = `sms:?body=${encodeURIComponent(message)}`;
+            }
+            return;
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: data,
+                headers: { "Accept": "application/json" }
+            });
+            if (!response.ok) throw new Error("Submission failed.");
+
+            const subject = encodeURIComponent(`${fields._subject} - ${fields.Name}`);
+            const body = encodeURIComponent(Object.entries(fields)
+                .filter(([key]) => !key.startsWith("_"))
+                .map(([key, value]) => `${key} : ${value}`)
+                .join("\n"));
+            window.location.href = `mailto:yrkvisuals.pro@gmail.com?subject=${subject}&body=${body}`;
+        } catch (error) {
+            alert("Automatic submission failed. Check your connection and try again.");
+        }
+    });
+</script>
+<script>
+    const formuleDemandee = new URLSearchParams(window.location.search).get("formule");
+    if (["starter", "premium", "signature"].includes(formuleDemandee)) {
+        document.getElementById("formule").value = formuleDemandee;
+    }
+</script>
+</body>
+</html>
+

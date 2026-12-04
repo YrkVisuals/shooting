@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style-en.css">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <title>Gallery | YRK Visuals</title>
+</head>
+<body>
+
+<!--header-->
+
+<header>
+    <div id="box_header_gauche">
+        <a href="index-en.html">
+                YRK<span>VISUALS</span>
+        </a>
+    </div>
+    <div id="box_header_droite">
+        <div id="box_header_galerie">
+            <a href="galerie-en.html">Gallery</a>
+        </div>
+        <div id="box_header_tarifs">
+            <a href="tarifs-en.html">Pricing</a>
+        </div>
+        <div id="box_header_contact">
+            <a href="contact-en.html">Contact</a>
+        </div>
+        <div id="box_header_langue" tabindex="0" aria-label="Choose a language">
+            <span>Language</span>
+            <div class="menu-langues"><a href="galerie-en.html" lang="en" aria-current="page">English</a><a href="../fr/galerie.html" lang="fr">Fran&#231;ais</a></div>
+        </div>
+    </div>
+</header>
+
+<!--main-->
+
+<main>
+
+<!--premier bloc    (titre)-->
+
+<div id="premierbloc">
+    <h6 id="titre_portfolio">PORTFOLIO</h6>
+    <h1 id="titre_realisations">MY<span style="color: transparent;">q</span><span id="titre_realisations_span">WORK</span></h1>
+    <p id="selection">A selection from my automotive world.</p>
+</div>
+
+<!-- deuxieme bloc -->
+<div id="deuxiemebloc" aria-label="Automotive photo carousel">
+    <div class="galerie-carousel" data-carousel>
+        <img class="galerie-slide is-active" src="../../images/SVJ_JAUNE.jpg" alt="Yellow Lamborghini SVJ" aria-hidden="false">
+        <img class="galerie-slide" src="../../images/f40adriel_cg.jpg" alt="Ferrari F40" aria-hidden="true">
+        <img class="galerie-slide" src="../../images/svj_divonne.jpeg" alt="Lamborghini SVJ in Divonne" aria-hidden="true">
+        <img class="galerie-slide" src="../../images/ferrari250.jpg" alt="Ferrari 250" aria-hidden="true">
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous image">&#10094;</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next image">&#10095;</button>
+        <div class="carousel-dots" aria-label="Choose an image">
+            <button class="carousel-dot is-active" type="button" aria-label="Show image 1" aria-current="true"></button>
+            <button class="carousel-dot" type="button" aria-label="Show image 2"></button>
+            <button class="carousel-dot" type="button" aria-label="Show image 3"></button>
+            <button class="carousel-dot" type="button" aria-label="Show image 4"></button>
+        </div>
+    </div>
+</div>
+
+<!--troisieme bloc (categories)-->
+
+<div id="troisiemebloc">
+    <div id="bloc1">
+        <span class="image-caption">ROLLING SHOT</span>
+    </div>
+    <div id="bloc2">
+        <span class="image-caption">DETAILS</span>
+    </div>
+    <div id="bloc3">
+        <span class="image-caption">FULL SHOT</span>
+    </div>
+</div>
+
+<!--quatrieme bloc  (redirection)-->
+
+<div id="quatriemebloc">
+    <h1>
+        Want to see
+        <br>
+        <span>
+        your car here?
+        </span>
+    </h1>
+    <a href="tarifs-en.html">
+        Book a shoot
+    </a>
+</div>
+</main>
+
+<!--footer-->
+
+<footer>
+<div id="box_footer_gauche">
+    <h4 id="text_footer_reseaux">SOCIALS</h4>
+    <a id="bouton_footer_insta" href="https://www.instagram.com/yrk.visuals/" target="_blank"></a>
+    <a id="bouton_footer_tiktok" href="https://www.tiktok.com/@yrk.visuals" target="_blank"></a>
+</div>
+<div id="box_footer_millieu">
+    <h2 id="text_footer_millieu">&copy; 2026 YRK Visuals</h2>
+</div>
+<div id="box_footer_droite">
+    <h3 id="text_footer_droite">AUTOMOTIVE PHOTO &amp; VIDEO</h3>
+</div>
+</footer>
+<script>
+    const carousel = document.querySelector('[data-carousel]');
+    const slides = [...carousel.querySelectorAll('.galerie-slide')];
+    const dots = [...carousel.querySelectorAll('.carousel-dot')];
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            const active = i === currentSlide;
+            let offset = i - currentSlide;
+            if (offset > slides.length / 2) offset -= slides.length;
+            if (offset < -slides.length / 2) offset += slides.length;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', String(!active));
+            slide.style.transform = `translateX(calc(-50% + ${offset * 58}vw)) rotateY(${-offset * 14}deg) scale(${active ? 1 : 0.78})`;
+            slide.style.zIndex = String(slides.length - Math.abs(offset));
+            slide.style.opacity = String(Math.abs(offset) > 1 ? 0 : active ? 1 : 0.55);
+            dots[i].classList.toggle('is-active', active);
+            if (active) dots[i].setAttribute('aria-current', 'true');
+            else dots[i].removeAttribute('aria-current');
+        });
+    }
+
+    carousel.querySelector('.carousel-prev').addEventListener('click', () => showSlide(currentSlide - 1));
+    carousel.querySelector('.carousel-next').addEventListener('click', () => showSlide(currentSlide + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+    showSlide(0);
+</script>
+</body>
+</html>
+
+
