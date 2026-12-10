@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <title>Tarifs</title>
+</head>
+<body>
+
+<!--header-->
+
+<header>
+    <div id="box_header_gauche">
+        <a href="../../index.html">
+                YRK<span>VISUALS</span>
+        </a>
+    </div>
+    <div id="box_header_droite">
+        <div id="box_header_galerie">
+            <a href="galerie.html">
+                galerie
+            </a>
+        </div>
+        <div id="box_header_tarifs">
+            <a href="tarifs.html">
+                tarifs
+            </a>
+        </div>
+        <div id="box_header_contact">
+            <a href="contact.html">
+                contact
+            </a>
+        </div>
+        <div id="box_header_langue" tabindex="0" aria-label="Choisir une langue">
+            <span>Langue</span>
+            <div class="menu-langues"><a href="contact.html" lang="fr" aria-current="page">Fran&#231;ais</a><a href="../eng/contact-en.html" lang="en">English</a></div>
+        </div>
+    </div>
+</header>
+
+<!--main-->
+<!--premier bloc-->
+
+<main>
+    <div id="premierbloc">
+        <p id="eyebrow">
+            contact
+        </p>
+        <h1 id="titre">
+            parlons de
+            <br>
+            <span>
+            votre projet.
+            </span>
+        </h1>
+        <p id="description">
+            Une voiture, une idée, un lieu. Contacte-moi pour créer un contenu qui te ressemble.
+        </p>
+    </div>
+
+<!--deuxieme bloc-->
+
+    <div id="deuxiemebloc">
+        <div id="contact">
+            <h1>
+                contactez-moi
+            </h1>
+            <p>
+                Pour réserver un shooting, demander un devis ou simplement
+                <br>
+                discuter de votre projet, remplissez le formulaire ou contactez-moi
+                <br>
+                directement sur Instagram.
+            </p>
+            <h3>
+                instagram
+            </h3>
+            <a href="https://www.instagram.com/yrk.visuals/" target="_blank">
+                &#64;YRK.VISUALS
+            </a>
+            <h3>T&Eacute;L&Eacute;PHONE</h3>
+            <a href="tel:+41794308285" target="_blank">Appeler le +41 79 430 82 85</a>
+            <a href="https://wa.me/41794308285" target="_blank">Envoyer un message WhatsApp</a>
+        </div>
+        <div id="form">
+            <form id="contact-form" action="https://formsubmit.co/yrkvisuals.pro@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Demande de shooting">
+                <input type="hidden" name="_captcha" value="true">
+                <p>Contactez-moi par :</p>
+                <div class="checkbox-row">
+                    <label><input type="radio" name="Contact method" value="mail" required> Mail</label>
+                    <label><input type="radio" name="Contact method" value="telephone"> T&eacute;l&eacute;phone</label>
+                </div>
+                <input type="text" id="nom" name="Nom" required placeholder="Nom">
+                <input type="email" id="mail" name="email" placeholder="E-mail">
+                <div class="telephone-field">
+                    <input type="tel" id="telephone" name="T&eacute;l&eacute;phone" inputmode="numeric" pattern="[0-9]*" placeholder="T&eacute;l&eacute;phone">
+                </div>
+                <input type="text" id="voiture" name="Voiture" required placeholder="Voiture">
+                <select id="formule" name="Formule" required>
+                    <option value="" selected disabled>Choisir une formule</option>
+                    <option value="starter">Starter</option>
+                    <option value="premium">Premium</option>
+                    <option value="signature">Signature</option>
+                </select>
+                <textarea id="textarea" name="Message" rows="4" placeholder="Décrivez-moi votre projet"></textarea>
+                <div class="contact-actions">
+                    <button class="contact-action contact-submit" type="submit" disabled>Envoyer la demande</button>
+                    <dialog id="contact-choice-dialog" class="contact-choice-dialog" aria-labelledby="contact-choice-title">
+                        <button class="contact-dialog-close" type="button" aria-label="Fermer" data-close-contact-dialog>&times;</button>
+                        <h3 id="contact-choice-title" tabindex="-1">Comment souhaitez-vous me contacter ?</h3>
+                        <div class="call-hours">
+                            <p class="call-hours-title">Horaires d'appel <span>provisoires</span></p>
+                            <p class="call-hours-row"><span>Lundi – vendredi</span><time>10 h – 18 h</time></p>
+                            <p class="call-hours-row"><span>Samedi</span><time>10 h – 14 h</time></p>
+                            <p class="call-hours-row"><span>Dimanche</span><span>Fermé</span></p>
+                        </div>
+                        <a id="contact-whatsapp" class="contact-action" href="https://wa.me/41794308285">Continuer sur WhatsApp</a>
+                        <a class="contact-action" href="tel:+41794308285">M'appeler</a>
+                    </dialog>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<!--footer-->
+
+<footer>
+    <div id="box_footer_gauche">
+        <h4 id="text_footer_reseaux">RESEAUX</h4>
+        <a id="bouton_footer_insta" href="https://www.instagram.com/yrk.visuals/" target="_blank"></a>
+        <a id="bouton_footer_tiktok" href="https://www.tiktok.com/@yrkvisuals" target="_blank"></a>
+    </div>
+
+    <div id="box_footer_millieu">
+        <h2 id="text_footer_millieu">© 2026 YRK Visuals</h2>
+        <p>Site entièrement codé par mes soins</p>
+    </div>
+
+    <div id="box_footer_droite">
+        <h3 id="text_footer_droite">PHOTO • VIDÉO • AUTOMOBILE</h3>
+    </div>
+</footer>
+<script>
+    const contactForm = document.getElementById("contact-form");
+    const phoneInput = document.getElementById("telephone");
+    phoneInput.addEventListener("input", () => {
+        phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "");
+    });
+    const emailInput = document.getElementById("mail");
+    const phoneChoice = contactForm.querySelector('input[name="Contact method"][value="telephone"]');
+    const emailChoice = contactForm.querySelector('input[name="Contact method"][value="mail"]');
+    const submitButton = contactForm.querySelector(".contact-submit");
+    const contactChoiceDialog = document.getElementById("contact-choice-dialog");
+    const whatsappLink = document.getElementById("contact-whatsapp");
+    const phoneViewport = window.matchMedia("(max-width: 850px)");
+
+    contactChoiceDialog.querySelector("[data-close-contact-dialog]").addEventListener("click", () => {
+        contactChoiceDialog.close();
+    });
+
+    function updateContactRequirements() {
+        phoneInput.required = phoneChoice.checked;
+        emailInput.required = emailChoice.checked;
+        submitButton.disabled = !emailChoice.checked && !phoneChoice.checked;
+        submitButton.textContent = phoneChoice.checked
+            ? "Choisir WhatsApp ou appel"
+            : emailChoice.checked
+                ? "Envoyer la demande"
+                : "Envoyer la demande";
+    }
+
+    phoneViewport.addEventListener("change", updateContactRequirements);
+
+    contactForm.querySelectorAll('input[name="Contact method"]').forEach((radio) => {
+        radio.addEventListener("change", updateContactRequirements);
+    });
+    updateContactRequirements();
+
+    contactForm.addEventListener("submit", async (event) => {
+        const form = event.currentTarget;
+        if (!form.reportValidity()) {
+            event.preventDefault();
+            return;
+        }
+
+        const fields = Object.fromEntries(new FormData(form).entries());
+        const contactMethod = form.querySelector('input[name="Contact method"]:checked')?.value;
+
+        event.preventDefault();
+        if (contactMethod === "telephone") {
+            const message = Object.entries(fields)
+                .filter(([key, value]) => !key.startsWith("_") && String(value).trim())
+                .map(([key, value]) => `${key} : ${value}`)
+                .join("\n");
+            whatsappLink.href = `https://wa.me/41794308285?text=${encodeURIComponent(message)}`;
+            contactChoiceDialog.showModal();
+            contactChoiceDialog.querySelector("h3").focus();
+            return;
+        }
+        {
+            const message = Object.entries(fields)
+                .filter(([key, value]) => !key.startsWith("_") && String(value).trim())
+                .map(([key, value]) => `${key} : ${value}`)
+                .join("\n");
+            const subject = encodeURIComponent(`Demande de shooting - ${fields.Nom}`);
+            const body = encodeURIComponent(message);
+            const recipient = encodeURIComponent("yrkvisuals.pro@gmail.com");
+            window.location.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${subject}&body=${body}`;
+            return;
+        }
+    });
+</script>
+<script>
+    const formuleDemandee = new URLSearchParams(window.location.search).get("formule");
+    if (["starter", "premium", "signature"].includes(formuleDemandee)) {
+        document.getElementById("formule").value = formuleDemandee;
+    }
+</script>
+</body>
+</html>
+

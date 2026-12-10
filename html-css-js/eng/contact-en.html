@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style-en.css">
+    <link rel="icon" type="image/png" href="../../images/favicon.png">
+    <title>Contact | YRK Visuals</title>
+</head>
+<body>
+
+<!--header-->
+
+<header>
+    <div id="box_header_gauche">
+        <a href="index-en.html">
+                YRK<span>VISUALS</span>
+        </a>
+    </div>
+    <div id="box_header_droite">
+        <div id="box_header_galerie">
+            <a href="galerie-en.html">Gallery</a>
+        </div>
+        <div id="box_header_tarifs">
+            <a href="tarifs-en.html">Pricing</a>
+        </div>
+        <div id="box_header_contact">
+            <a href="contact-en.html">Contact</a>
+        </div>
+        <div id="box_header_langue" tabindex="0" aria-label="Choose a language">
+            <span>Language</span>
+            <div class="menu-langues"><a href="contact-en.html" lang="en" aria-current="page">English</a><a href="../fr/contact.html" lang="fr">Fran&#231;ais</a></div>
+        </div>
+    </div>
+</header>
+
+<!--main-->
+<!--premier bloc-->
+
+<main>
+    <div id="premierbloc">
+        <p id="eyebrow">CONTACT</p>
+        <h1 id="titre">Let&#39;s talk about<br><span>your project.</span></h1>
+        <p id="description">A car, an idea, a location. Let&#39;s create content that feels like you.</p>
+    </div>
+
+<!--deuxieme bloc-->
+
+    <div id="deuxiemebloc">
+        <div id="contact">
+            <h1>Get in touch</h1>
+            <p>To book a shoot, request a quote, or simply discuss your project, fill out the form or contact me directly on Instagram.</p>
+            <h3>INSTAGRAM</h3>
+            <a href="https://www.instagram.com/yrk.visuals/" target="_blank">
+                &#64;YRK.VISUALS
+            </a>
+            <h3>PHONE</h3>
+            <a href="tel:+41794308285" target="_blank">Call +41 79 430 82 85</a>
+            <a href="https://wa.me/41794308285" target="_blank">Send a WhatsApp message</a>
+        </div>
+        <div id="form">
+            <form id="contact-form" action="https://formsubmit.co/yrkvisuals.pro@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Shoot booking request"><input type="hidden" name="_captcha" value="true">
+                <p>Contact me by:</p><div class="checkbox-row"><label><input type="radio" name="Contact method" value="mail" required> Email</label><label><input type="radio" name="Contact method" value="telephone"> Phone</label></div>
+                <input type="text" id="nom" name="Name" required placeholder="Name"><input type="email" id="mail" name="email" placeholder="Email">
+                <div class="telephone-field"><input type="tel" id="telephone" name="Phone" inputmode="numeric" pattern="[0-9]*" placeholder="Phone"></div>
+                <input type="text" id="voiture" name="Car" required placeholder="Car">
+                <select id="formule" name="Package" required><option value="" selected disabled>Choose a package</option><option value="starter">Starter</option><option value="premium">Premium</option><option value="signature">Signature</option></select>
+                <textarea id="textarea" name="Message" rows="4" placeholder="Tell me about your project"></textarea>
+                <div class="contact-actions">
+                    <button class="contact-action contact-submit" type="submit" disabled>Submit request</button>
+                    <dialog id="contact-choice-dialog" class="contact-choice-dialog" aria-labelledby="contact-choice-title">
+                        <button class="contact-dialog-close" type="button" aria-label="Close" data-close-contact-dialog>&times;</button>
+                        <h3 id="contact-choice-title" tabindex="-1">How would you like me to contact you?</h3>
+                        <div class="call-hours">
+                            <p class="call-hours-title">Call hours <span>temporary</span></p>
+                            <p class="call-hours-row"><span>Monday – Friday</span><time>10 am – 6 pm</time></p>
+                            <p class="call-hours-row"><span>Saturday</span><time>10 am – 2 pm</time></p>
+                            <p class="call-hours-row"><span>Sunday</span><span>Closed</span></p>
+                        </div>
+                        <a id="contact-whatsapp" class="contact-action" href="https://wa.me/41794308285">Continue on WhatsApp</a>
+                        <a class="contact-action" href="tel:+41794308285">Call me</a>
+                    </dialog>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<!--footer-->
+
+<footer>
+    <div id="box_footer_gauche">
+        <h4 id="text_footer_reseaux">SOCIALS</h4>
+        <a id="bouton_footer_insta" href="https://www.instagram.com/yrk.visuals/" target="_blank"></a>
+        <a id="bouton_footer_tiktok" href="https://www.tiktok.com/@yrkvisuals" target="_blank"></a>
+    </div>
+
+    <div id="box_footer_millieu">
+        <h2 id="text_footer_millieu">&copy; 2026 YRK Visuals</h2>
+        <p>Entirely coded by myself</p>
+    </div>
+
+    <div id="box_footer_droite">
+        <h3 id="text_footer_droite">AUTOMOTIVE PHOTO &amp; VIDEO</h3>
+    </div>
+</footer>
+<script>
+    const contactForm = document.getElementById("contact-form");
+    const phoneInput = document.getElementById("telephone");
+    phoneInput.addEventListener("input", () => {
+        phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "");
+    });
+    const emailInput = document.getElementById("mail");
+    const phoneChoice = contactForm.querySelector('input[name="Contact method"][value="telephone"]');
+    const emailChoice = contactForm.querySelector('input[name="Contact method"][value="mail"]');
+    const submitButton = contactForm.querySelector(".contact-submit");
+    const contactChoiceDialog = document.getElementById("contact-choice-dialog");
+    const whatsappLink = document.getElementById("contact-whatsapp");
+    const phoneViewport = window.matchMedia("(max-width: 850px)");
+
+    contactChoiceDialog.querySelector("[data-close-contact-dialog]").addEventListener("click", () => {
+        contactChoiceDialog.close();
+    });
+
+    function updateContactRequirements() {
+        phoneInput.required = phoneChoice.checked;
+        emailInput.required = emailChoice.checked;
+        submitButton.disabled = !emailChoice.checked && !phoneChoice.checked;
+        submitButton.textContent = phoneChoice.checked
+            ? "Choose WhatsApp or call"
+            : emailChoice.checked
+                ? "Submit request"
+                : "Submit request";
+    }
+
+    phoneViewport.addEventListener("change", updateContactRequirements);
+
+    contactForm.querySelectorAll('input[name="Contact method"]').forEach((radio) => {
+        radio.addEventListener("change", updateContactRequirements);
+    });
+    updateContactRequirements();
+
+    contactForm.addEventListener("submit", async (event) => {
+        const form = event.currentTarget;
+        if (!form.reportValidity()) {
+            event.preventDefault();
+            return;
+        }
+
+        const fields = Object.fromEntries(new FormData(form).entries());
+        const contactMethod = form.querySelector('input[name="Contact method"]:checked')?.value;
+
+        event.preventDefault();
+        if (contactMethod === "telephone") {
+            const message = Object.entries(fields)
+                .filter(([key, value]) => !key.startsWith("_") && String(value).trim())
+                .map(([key, value]) => `${key} : ${value}`)
+                .join("\n");
+            whatsappLink.href = `https://wa.me/41794308285?text=${encodeURIComponent(message)}`;
+            contactChoiceDialog.showModal();
+            contactChoiceDialog.querySelector("h3").focus();
+            return;
+        }
+        {
+            const message = Object.entries(fields)
+                .filter(([key, value]) => !key.startsWith("_") && String(value).trim())
+                .map(([key, value]) => `${key} : ${value}`)
+                .join("\n");
+            const subject = encodeURIComponent(`Shoot request - ${fields.Name}`);
+            const body = encodeURIComponent(message);
+            const recipient = encodeURIComponent("yrkvisuals.pro@gmail.com");
+            window.location.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${subject}&body=${body}`;
+            return;
+        }
+    });
+</script>
+<script>
+    const formuleDemandee = new URLSearchParams(window.location.search).get("formule");
+    if (["starter", "premium", "signature"].includes(formuleDemandee)) {
+        document.getElementById("formule").value = formuleDemandee;
+    }
+</script>
+</body>
+</html>
+
